@@ -1,5 +1,7 @@
 # 墨面 · dsh-liquid-glass
 
+<p align="center"><img src="assets/icon-180.png" width="96" alt="墨面图标"></p>
+
 > 给 DeepSeek Harness 桌面端换上「液态玻璃」表面与衬线正文——全部通过官方主题令牌实现，不改宿主样式与结构，卸载即还原。
 
 ![浅色模式](assets/preview-light.png)
