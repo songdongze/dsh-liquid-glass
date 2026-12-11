@@ -1,0 +1,11 @@
+# dsh-liquid-glass：液态玻璃外观 + 衬线正文
+#
+# 只挂一个客户端条目，所有外观改动都在浏览器半边通过官方主题令牌完成：
+#   ctx.theme.overrideTokens() 覆盖 --dsw-* 令牌（light/dark 成对）
+#   ctx.theme.setFontFamily() 写官方字体设置
+# 不替换任何宿主 UI 所有者，不改宿主样式表与 DOM 结构。
+#
+# 停用本条目（disabled: true）或移除插件，界面完全回到原生。
+- insert:
+    - id: dsh-liquid-glass
+      name: dsh-liquid-glass

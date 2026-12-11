@@ -1,0 +1,38 @@
+{
+  "name": "dsh-liquid-glass",
+  "version": "0.6.0",
+  "description": "墨面：为 DeepSeek Harness 桌面端叠加半透明玻璃表面、柔和背景与衬线字体，全部通过官方主题令牌实现，不改宿主样式与结构。",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "theme",
+    "liquid-glass",
+    "serif",
+    "typography"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
