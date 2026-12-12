@@ -1,7 +1,7 @@
 {
   "name": "dsh-liquid-glass",
-  "version": "0.6.0",
-  "description": "墨面：为 DeepSeek Harness 桌面端叠加半透明玻璃表面、柔和背景与衬线字体，全部通过官方主题令牌实现，不改宿主样式与结构。",
+  "version": "2.0.0",
+  "description": "墨面：为 DeepSeek Harness 桌面端叠加半透明玻璃表面、衬线字体与一整套界面组件样式（11 套主题包、浮岛侧栏、悬浮圆形窗口按钮可鼠标移入才显示、顶栏、输入框、发送键、消息气泡、代码块、新对话页），带单栏设置工作台、逐项效果展示、动效过渡、任务完成标题栏丝绸流光，以及紧凑的模型菜单（分类与排序子菜单、思考强度滑块、消耗速率、悬停懒渲染多维展开图、维度 AI 一键查询）与输入卡下方点击可钉住的用量明细窗。",
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",
@@ -26,6 +26,16 @@
     "typography"
   ],
   "license": "MIT",
+  "author": "dongz",
+  "copyright": "© 2025-2026 dongz · All rights reserved · AI-assisted by minimax-M4",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/songdongze/dsh-liquid-glass.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "_fingerprint": "b6691a4e9fe28e63b0cccb90",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
