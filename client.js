@@ -2,10 +2,8 @@
 // dsh-liquid-glass · 浏览器半边（墨面：玻璃表面 + 衬线正文 + 界面组件定制）
 // ---------------------------------------------------------------------------
 //
-// 版权 © 2025-2026 dongz · 保留所有权利
+// 版权 © 2025–2026 dongz · MIT 许可 · 保留署名 · AI-assisted by minimax-M4
 // 版本指纹：b6691a4e9fe28e63b0cccb90（改头换面者指纹必然对不上）
-// AI 辅助生成：minimax-M4 · 提示词工程 + 人工精修
-// 本插件仅供个人学习与使用，未经授权不得作为自有作品二次分发或改头换面。
 //
 // 实现原则：
 //   1. 表面、描边、强调色走官方主题服务：ctx.theme.overrideTokens() 覆盖 --dsw-* 令牌；
@@ -26,8 +24,13 @@ window.__ModuleLoader__.load({
     const COPYRIGHT_OWNER = 'dongz'
     const AI_GENERATOR = 'minimax-M4'
     const REPO_URL = 'https://github.com/songdongze/dsh-liquid-glass'
+    const ISSUES_URL = 'https://github.com/songdongze/dsh-liquid-glass/issues'
     const AUTHOR_GITHUB = 'https://github.com/songdongze'
-    const AUTHOR_EMAIL = 'dongz1215@163.com'
+    // 反馈邮箱：注册好匿名转发邮箱后替换此行；置空则 About 卡片不显示邮箱行
+    const AUTHOR_EMAIL = ''
+    const COPYRIGHT_YEAR = '2025–2026'
+    const COPYRIGHT_NOTICE = `© ${COPYRIGHT_YEAR} ${COPYRIGHT_OWNER} · MIT 许可 · 保留署名 · AI-assisted by ${AI_GENERATOR}`
+    const FINGERPRINT = 'b6691a4e9fe28e63b0cccb90'
 
     // ------------------------------------------------------------------ 偏好
     const PREF_KEY = 'dlg:prefs'
@@ -1350,6 +1353,7 @@ window.__ModuleLoader__.load({
 .dlg-set .dlg-about-contrib>.c{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--dsw-alias-state-business-tertiary);color:var(--dsw-alias-label-primary);font-size:12px}
 .dlg-set .dlg-about-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11px;color:var(--dsw-alias-label-on-color);background:linear-gradient(135deg,#6a5acd,#4a90e2);letter-spacing:.02em}
 .dlg-set .dlg-about-copy{margin-top:4px;padding-top:10px;border-top:.5px solid var(--dsw-alias-border-l4);color:var(--dsw-alias-label-tertiary);font-size:11.5px;line-height:1.6}
+.dlg-set .dlg-fp{color:var(--dsw-alias-label-caption);font-family:var(--ds-font-family-code,monospace);font-size:10.5px;letter-spacing:.04em}
 .dlg-set.dlg-motion .dlg-card{animation:dlg-fade .26s ease both}
 .dlg-set.dlg-motion .dlg-pv *{transition:background-color .22s ease,border-color .22s ease,border-radius .22s ease,box-shadow .22s ease,color .22s ease}
 @keyframes dlg-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3811,15 +3815,14 @@ ${comp}`
 
     /** 关于与反馈（设置页最底部） */
     function AboutCard() {
-      const year = new Date().getFullYear()
       const aiBadge = h('span', { className: 'dlg-about-badge' }, `AI · ${AI_GENERATOR}`)
-      const copyEmail = () => {
-        try {
-          if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(AUTHOR_EMAIL)
-          }
-        } catch { /* 宿主没给 clipboard 权限时跳过 */ }
-      }
+      const emailRow = AUTHOR_EMAIL ? h('div', { key: 'email', className: 'dlg-about-row' },
+        h('span', { className: 'k' }, '匿名反馈邮箱'),
+        h('span', { className: 'v' },
+          h('a', { href: `mailto:${AUTHOR_EMAIL}`, title: AUTHOR_EMAIL }, AUTHOR_EMAIL),
+          h('button', { type: 'button', className: 'copy', onClick: () => {
+            try { if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(AUTHOR_EMAIL) } catch {}
+          }, title: '复制邮箱' }, '复制'))) : null
       return h(Card, { title: '关于与反馈', desc: `当前版本 v${PLUGIN_VERSION}` },
         h('div', { className: 'dlg-about' },
           h('div', { className: 'dlg-about-row' },
@@ -3832,12 +3835,13 @@ ${comp}`
             h('span', { className: 'v' },
               h('a', { href: REPO_URL, target: '_blank', rel: 'noopener noreferrer', title: REPO_URL }, REPO_URL))),
           h('div', { className: 'dlg-about-row' },
-            h('span', { className: 'k' }, '反馈邮箱'),
+            h('span', { className: 'k' }, '反馈入口'),
             h('span', { className: 'v' },
-              h('a', { href: `mailto:${AUTHOR_EMAIL}`, title: AUTHOR_EMAIL }, AUTHOR_EMAIL),
-              h('button', { type: 'button', className: 'copy', onClick: copyEmail, title: '复制邮箱' }, '复制'))),
+              h('a', { href: ISSUES_URL, target: '_blank', rel: 'noopener noreferrer', title: ISSUES_URL }, 'GitHub Issues'),
+              AUTHOR_EMAIL ? ' · 匿名邮箱（可发可匿名）' : ' · 邮箱待配置')),
+          emailRow,
           h('div', { className: 'dlg-about-fb' },
-            '遇到问题、有改进建议或想一起完善，欢迎通过上方 GitHub 提 Issue 或直接发邮件；附上宿主版本号和简单的复现步骤会更高效。'),
+            '遇到问题、有改进建议或想一起完善，欢迎提 Issue 或发邮件；附上宿主版本号和简单的复现步骤会更高效。'),
           h('div', { className: 'dlg-about-row' },
             h('span', { className: 'k' }, '共同参与者'),
             h('div', { className: 'dlg-about-contrib' },
@@ -3846,7 +3850,9 @@ ${comp}`
             h('span', { className: 'k' }, '生成方式'),
             h('span', { className: 'v' }, aiBadge, ' · 提示词工程 + 人工精修')),
           h('div', { className: 'dlg-about-copy' },
-            `© ${year} ${COPYRIGHT_OWNER}. All rights reserved. 未经授权不得作为自有作品二次分发或改头换面，保留完整版权声明与版本指纹视为获准个人使用。`)))
+            COPYRIGHT_NOTICE,
+            ' ',
+            h('span', { className: 'dlg-fp', title: '版本指纹，抄袭必然对不上' }, `指纹 ${FINGERPRINT}`))))
     }
 
     function Slider({ min, max, step, value, onChange, format }) {
